@@ -59,8 +59,8 @@ The "reference" type is a scalar value that can not be indexed into like a
 
 ### Semantics
 
-The value of `$ref` in a reference is a [URI-reference]. The process for
-determining the base URI for the document is defined by [RFC 3986 Section
+The value of `$ref` in a reference is an [IRI-reference]. The process for
+determining the base IRI for the document is defined by [RFC 3986 Section
 5.1].
 
 References are intended to be transparent the same way they are in most
@@ -166,7 +166,7 @@ MAY also allow users to configure which locations are allowed to be referenced.
 [URI]: https://www.rfc-editor.org/rfc/rfc3986
 [URI fragment]: https://www.rfc-editor.org/rfc/rfc3986#section-3.5
 [URI scheme]: https://www.rfc-editor.org/rfc/rfc3986#section-3.1
-[URI-reference]: https://www.rfc-editor.org/rfc/rfc3986#section-4.1
+[IRI-reference]: https://www.rfc-editor.org/rfc/rfc3987#section-2.2
 [relative-ref URI]: https://www.rfc-editor.org/rfc/rfc3986#section-4.2
 [RFC 3986 Section 5.1]: https://www.rfc-editor.org/rfc/rfc3986#section-5.1
 [HTTP]: https://www.rfc-editor.org/rfc/rfc9110
