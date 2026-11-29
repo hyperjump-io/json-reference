@@ -4,9 +4,10 @@
 
 JSON Reference (JRef) is an extension of the [JSON] data interchange format.
 JRef extends [JSON] to add a "reference" type. The spirit of this specification
-is to continue the work started by the [JSON Reference I-D]. This specification
-is 100% compatible with those drafts, but defines things in a different way and
-assigns a media type identifier.
+is to continue the work started by the [JSON Reference I-D]. A document written
+for those drafts is almost always a JRef document that means the same thing.
+This specification defines things in a different way, uses [URL]s rather than
+URIs, and assigns a media type identifier.
 
 ## Media Type
 
