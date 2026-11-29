@@ -196,13 +196,17 @@ concern of the network engineer of the application using the implementation.
 ### File System Access
 
 Retrieving resources from the file system carries certain risks. A document
-from a potentially untrusted source could refer to a document on the local file
-system. Allowing references to a file only from a file located on the same file
-system prevents that.
+from anywhere but the file system, such as one retrieved over a network, could
+refer to the files of whoever follows its references and expose them in
+results or errors. Following a reference to a [`file:` URL] only from a
+document that was retrieved from a [`file:` URL] prevents that. Where a
+document was retrieved from, after any redirects, is what says whether it's a
+file, because a document can give itself any identifier. A redirect to a
+[`file:` URL] would get around it, so a redirect can't lead to one either.
 
-[`file:` URL]s in references can expose unnecessary file system details. When
-using file-based documents, users should use [relative-URL string]s to
-reference files relative the document's location.
+An absolute [`file:` URL] in a `$ref` says where files are on one machine and
+only works there. A [relative-URL string] refers to a file relative to the
+document's location, wherever the files are.
 
 Implementations can also limit file system access to specific locations, such
 as the root of the application using the implementation, or let users
