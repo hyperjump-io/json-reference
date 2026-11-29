@@ -15,12 +15,12 @@ The JRef media type is identified as `application/reference+json` and uses the
 
 ### Fragments
 
-A [URI fragment] that is empty or starts with a `/` MUST be interpreted as a
-[JSON Pointer]. The secondary resource identified by a [JSON Pointer] fragment
-is the JRef value obtained by applying the [JSON Pointer] to the full JRef
-document without following references.
+A [URL fragment] that is empty or starts with a `/` MUST be interpreted as a
+[JSON Pointer], after it's percent-decoded. The secondary resource identified
+by a [JSON Pointer] fragment is the JRef value obtained by applying the [JSON
+Pointer] to the full JRef document without following references.
 
-The semantics of a [URI fragment] that isn't a [JSON Pointer] is undefined.
+The semantics of a [URL fragment] that isn't a [JSON Pointer] is undefined.
 
 ### Profiles
 
@@ -63,9 +63,9 @@ The "reference" type is a scalar value that can not be indexed into like a
 
 ### Semantics
 
-The value of `$ref` in a reference is an [IRI-reference]. The process for
-determining the base IRI for the document is defined by [RFC 3986 Section
-5.1].
+The value of `$ref` in a reference SHOULD be a [valid URL string]. It's
+resolved with the [URL parser], with the document's URL as the base URL. A
+document's URL is the URL it was retrieved from, after any redirects.
 
 References are intended to be transparent the same way they are in most
 programming languages. If the user requests the value of a location in a JRef
@@ -82,17 +82,17 @@ reference and present the user with the resulting value.
 The value of applying the [JSON Pointer] `/foo` to this document should be 42,
 not a reference.
 
-Requesting the value of a reference with a [JSON Pointer] [URI fragment] that
+Requesting the value of a reference with a [JSON Pointer] [URL fragment] that
 points to a non-existent location in the document MUST NOT result in any value.
 Implementations MAY raise an error in this case.
 
 #### Following a Reference
 
-The [URI scheme] determines the protocol to be used to retrieve the referenced
-document. There are no requirements concerning which [URI scheme]s an
+The [URL scheme] determines the protocol to be used to retrieve the referenced
+document. There are no requirements concerning which [URL scheme]s an
 implementation must or can support.
 
-When following a [URI] that uses a protocol where the response is self
+When following a [URL] that uses a protocol where the response is self
 describing of its media type, implementations MUST respect the declared media
 type. For example, an [HTTP] response for `https://example.com/foo` that has
 `Content-Type: application/json` MUST be treated as a plain [JSON] document
@@ -103,15 +103,15 @@ Following a reference may result in media types other than JRef being returned.
 While implementations are not limited to only handling JRef responses, they MUST
 raise an error if they encounter a media type they don't support.
 
-When following a [URI] using a protocol where the response is not self
-describing of its media type (such as file system access with a [`file:` URI]),
+When following a [URL] using a protocol where the response is not self
+describing of its media type (such as file system access with a [`file:` URL]),
 implementations MAY use whatever heuristic they deem necessary to determine the
 media type of the response including context hints from the referring document.
 If implementations use file extensions as a heuristic, they SHOULD use the [IANA
 media types registry] to determine which file extensions map to which media
 types.
 
-A reference that includes a [URI fragment] MUST interpret and apply the [URI
+A reference that includes a [URL fragment] MUST interpret and apply the [URL
 fragment] according to the semantics defined for the target document. For
 example, if the target document has the media-type `application/json`, the
 fragment must be ignored.
@@ -157,9 +157,9 @@ References to a file SHOULD only be allowed from a file located on the same file
 system. A document from a potentially untrusted source SHOULD not be allowed to
 reference a document on the local file system.
 
-[`file:` URI]s that expose unnecessary file system details SHOULD NOT be allowed
+[`file:` URL]s that expose unnecessary file system details SHOULD NOT be allowed
 to appear in references. When using file-based documents, users should use
-[relative-ref URI]s to reference files relative the document's location.
+[relative-URL string]s to reference files relative the document's location.
 
 Implementations MAY automatically limit file system access to specific locations
 such as the root of the application using the implementation. Implementations
@@ -167,15 +167,15 @@ MAY also allow users to configure which locations are allowed to be referenced.
 
 [JSON]: https://www.rfc-editor.org/rfc/rfc8259
 [JSON Pointer]: https://www.rfc-editor.org/rfc/rfc6901
-[URI]: https://www.rfc-editor.org/rfc/rfc3986
-[URI fragment]: https://www.rfc-editor.org/rfc/rfc3986#section-3.5
-[URI scheme]: https://www.rfc-editor.org/rfc/rfc3986#section-3.1
-[IRI-reference]: https://www.rfc-editor.org/rfc/rfc3987#section-2.2
-[relative-ref URI]: https://www.rfc-editor.org/rfc/rfc3986#section-4.2
-[RFC 3986 Section 5.1]: https://www.rfc-editor.org/rfc/rfc3986#section-5.1
+[URL]: https://url.spec.whatwg.org/#concept-url
+[valid URL string]: https://url.spec.whatwg.org/#valid-url-string
+[URL parser]: https://url.spec.whatwg.org/#concept-url-parser
+[URL fragment]: https://url.spec.whatwg.org/#concept-url-fragment
+[URL scheme]: https://url.spec.whatwg.org/#concept-url-scheme
+[relative-URL string]: https://url.spec.whatwg.org/#relative-url-string
 [HTTP]: https://www.rfc-editor.org/rfc/rfc9110
-[`http:` URI]: https://www.rfc-editor.org/rfc/rfc9110#section-4.2.1
-[`https:` URI]: https://www.rfc-editor.org/rfc/rfc9110#section-4.2.2
-[`file:` URI]: https://www.rfc-editor.org/rfc/rfc8089.html
+[`http:` URL]: https://www.rfc-editor.org/rfc/rfc9110#section-4.2.1
+[`https:` URL]: https://www.rfc-editor.org/rfc/rfc9110#section-4.2.2
+[`file:` URL]: https://www.rfc-editor.org/rfc/rfc8089.html
 [IANA media types registry]: https://www.iana.org/assignments/media-types/media-types.xhtml
 [JSON Reference I-D]: https://datatracker.ietf.org/doc/html/draft-pbryan-zyp-json-ref-03
