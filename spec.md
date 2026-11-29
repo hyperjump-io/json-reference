@@ -50,6 +50,10 @@ understand.
 The semantics of any properties other than `$ref` in a "reference" are
 undefined.
 
+A "reference" SHOULD NOT have more than one `$ref` property. As with any name
+that's in a [JSON] object more than once, the behavior of a "reference" with
+more than one `$ref` is undefined.
+
 The "reference" type is a scalar value that can not be indexed into like a
 [JSON] object despite the syntactic similarity with a [JSON] object.
 
