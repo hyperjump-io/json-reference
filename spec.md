@@ -158,6 +158,15 @@ implementation that goes through every value with references followed never
 ends unless it notices when it's going into the members of a value it's already
 in.
 
+### Unbounded References
+
+References can lead to new documents without end, even without a cycle. A
+server can answer every reference with a document that has another reference,
+or every page of a collection can refer to the next one. Limiting how many
+references are followed in a row, and how deep an implementation goes through
+values with references followed, keeps a document or a server from making an
+implementation retrieve without end.
+
 ### HTTP
 
 Retrieving resources over a network carries certain risks. Implementations can
