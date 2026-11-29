@@ -44,12 +44,9 @@ A value that has the syntax of a [JSON] object is considered a "reference" type
 if it has a `$ref` property. Otherwise, the value is considered a normal [JSON]
 object.
 
-Properties other than `$ref` are allowed as an extension mechanism, but
-implementations MUST raise an error if they encounter a property don't
-understand.
-
-The semantics of any properties other than `$ref` in a "reference" are
-undefined.
+A "reference" SHOULD NOT have properties other than `$ref`. They're reserved
+for extending JRef, and the behavior of a "reference" with properties other
+than `$ref` is undefined.
 
 A "reference" SHOULD NOT have more than one `$ref` property. As with any name
 that's in a [JSON] object more than once, the behavior of a "reference" with
