@@ -167,6 +167,26 @@ references are followed in a row, and how deep an implementation goes through
 values with references followed, keeps a document or a server from making an
 implementation retrieve without end.
 
+### Shared Values
+
+A value that's referred to from more than one place is reached once for each
+reference, so a small document can have a huge number of values when its
+references are followed.
+
+```json
+{
+  "a": [{ "$ref": "#/b" }, { "$ref": "#/b" }],
+  "b": [{ "$ref": "#/c" }, { "$ref": "#/c" }],
+  "c": [{ "$ref": "#/d" }, { "$ref": "#/d" }],
+  "d": "x"
+}
+```
+
+With its references followed, `/a` has eight `"x"` values. Each level that's
+added doubles them, so 30 levels is over a billion values in a document of
+about 2 KB. Going into the members of a value only once, or limiting how many
+times values are reached again, limits how much work a document can cause.
+
 ### HTTP
 
 Retrieving resources over a network carries certain risks. Implementations can
