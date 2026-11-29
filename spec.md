@@ -160,27 +160,24 @@ in.
 
 ### HTTP
 
-Retrieving resources over a network carries certain risks and implementations
-MAY provide safeguards to protect users, but network safety is generally the
+Retrieving resources over a network carries certain risks. Implementations can
+provide safeguards to protect users, but network safety is generally the
 concern of the network engineer of the application using the implementation.
 
 ### File System Access
 
-Retrieving resources from the file system carries certain risks and
-implementations SHOULD provide safeguards to protect users. The following are
-recommendations for implementations that support file system access.
+Retrieving resources from the file system carries certain risks. A document
+from a potentially untrusted source could refer to a document on the local file
+system. Allowing references to a file only from a file located on the same file
+system prevents that.
 
-References to a file SHOULD only be allowed from a file located on the same file
-system. A document from a potentially untrusted source SHOULD not be allowed to
-reference a document on the local file system.
+[`file:` URL]s in references can expose unnecessary file system details. When
+using file-based documents, users should use [relative-URL string]s to
+reference files relative the document's location.
 
-[`file:` URL]s that expose unnecessary file system details SHOULD NOT be allowed
-to appear in references. When using file-based documents, users should use
-[relative-URL string]s to reference files relative the document's location.
-
-Implementations MAY automatically limit file system access to specific locations
-such as the root of the application using the implementation. Implementations
-MAY also allow users to configure which locations are allowed to be referenced.
+Implementations can also limit file system access to specific locations, such
+as the root of the application using the implementation, or let users
+configure which locations can be referenced.
 
 [JSON]: https://www.rfc-editor.org/rfc/rfc8259
 [JSON Pointer]: https://www.rfc-editor.org/rfc/rfc6901
