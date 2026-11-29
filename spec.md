@@ -87,6 +87,34 @@ Requesting the value of a reference with a [JSON Pointer] [URL fragment] that
 points to a non-existent location in the document MUST NOT result in any value.
 Implementations MAY raise an error in this case.
 
+A reference that leads only through other references back to itself MUST NOT
+result in any value. Implementations MAY raise an error in this case.
+
+```json
+{
+  "foo": { "$ref": "#/bar" },
+  "bar": { "$ref": "#/foo" }
+}
+```
+
+```json
+{
+  "foo": { "$ref": "#/bar" },
+  "bar": { "$ref": "#/baz" },
+  "baz": { "$ref": "#/foo" }
+}
+```
+
+A reference to a value that contains the reference makes a recursive structure.
+That isn't a cycle, and the document is valid.
+
+```json
+{
+  "name": "root",
+  "children": [{ "$ref": "#" }]
+}
+```
+
 #### Following a Reference
 
 The [URL scheme] determines the protocol to be used to retrieve the referenced
@@ -124,23 +152,11 @@ JRef-compatible value.
 
 ### Referential Cycles
 
-Implementations MUST ensure that referential cycles don't lead to infinite
-loops.
-
-```json
-{
-  "foo": { "$ref": "#/bar" },
-  "bar": { "$ref": "#/foo" }
-}
-```
-
-```json
-{
-  "foo": { "$ref": "#/bar" },
-  "bar": { "$ref": "#/baz" },
-  "baz": { "$ref": "#/foo" }
-}
-```
+A reference cycle has no value, so an implementation that follows references
+without noticing a cycle never ends. A recursive structure is valid, so an
+implementation that goes through every value with references followed never
+ends unless it notices when it's going into the members of a value it's already
+in.
 
 ### HTTP
 
