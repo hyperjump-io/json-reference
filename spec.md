@@ -218,8 +218,6 @@ configure which locations can be referenced.
 [URL scheme]: https://url.spec.whatwg.org/#concept-url-scheme
 [relative-URL string]: https://url.spec.whatwg.org/#relative-url-string
 [HTTP]: https://www.rfc-editor.org/rfc/rfc9110
-[`http:` URL]: https://www.rfc-editor.org/rfc/rfc9110#section-4.2.1
-[`https:` URL]: https://www.rfc-editor.org/rfc/rfc9110#section-4.2.2
-[`file:` URL]: https://www.rfc-editor.org/rfc/rfc8089.html
+[`file:` URL]: https://url.spec.whatwg.org/#special-scheme
 [IANA media types registry]: https://www.iana.org/assignments/media-types/media-types.xhtml
 [JSON Reference I-D]: https://datatracker.ietf.org/doc/html/draft-pbryan-zyp-json-ref-03
