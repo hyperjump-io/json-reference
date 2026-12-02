@@ -59,6 +59,19 @@ The "reference" type is a scalar value that can not be indexed into like a
 { "$ref": "https://example.com/example.json#/foo/bar" }
 ```
 
+### Escaping
+
+In a JRef document, a property name that's two or more `$` followed by `ref`
+has one `$` removed. An object with a `$$ref` property is a normal [JSON]
+object with a `$ref` property, not a reference.
+
+```json
+{ "$$ref": "#/bar" }
+```
+
+Implementations MUST escape these names when writing JRef. [JSON Pointer]s use
+the unescaped names, so `/$ref` applies to the example above.
+
 ### Semantics
 
 The value of `$ref` in a reference SHOULD be a [valid URL string]. It's
